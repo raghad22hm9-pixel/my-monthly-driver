@@ -1,0 +1,30 @@
+{
+  "version": "ai5-vehicle-economics-v1-20261022",
+  "seed": 20261022,
+  "fuel_prices_sar_litre": {
+    "petrol91": 2.18,
+    "diesel": 1.79
+  },
+  "fuel_source_url": "https://www.aramco.com/en/what-we-do/energy-products/retail-fuels",
+  "fuel_source_month": "2026-10",
+  "fuel_operating_multiplier": 1.15,
+  "additional_operating_distance_fraction": 0.15,
+  "home_pickup_minutes_daily": 30,
+  "meeting_pickup_minutes_daily": 10,
+  "driver_sar_hour": 24,
+  "reserve_fraction": 0.05,
+  "profit_fraction_of_operating_cost": 0.15,
+  "rounding_step_sar": 5,
+  "distance_screen_min_km": 3,
+  "distance_screen_fraction": 0.25,
+  "label_method": "geographic_interpolation_of_four_interview_anchors_plus_declared_service_and_cost_effects",
+  "service_days_elasticity": 0.35,
+  "relative_vehicle_cost_elasticity": 0.15,
+  "relative_distance_elasticity": 0.1,
+  "pickup_home_log_premium": 0.02,
+  "peak_log_premium": 0.01,
+  "scenario_noise_sigma": 0.025,
+  "group_noise_sigma": 0.04,
+  "live_publishable": false,
+  "assumptions": "Consumption/maintenance/allocation/hourly compensation/profit/reserve/detours/handling and label elasticities are estimates, not observed operator costs. Profit and reserve are each applied once to operating cost. No actual occupancy input."
+}

@@ -1,0 +1,94 @@
+{
+  "version": "ai5-vehicle-aware-v2-20261022",
+  "selected_model": "log_linear_ridge_0.1",
+  "features": [
+    "log_outbound_km",
+    "log_drive_minutes",
+    "log_weekdays",
+    "peak_fraction",
+    "home_pickup",
+    "latitude",
+    "longitude",
+    "building39",
+    "log_fuel_per_km",
+    "log_required_per_seat",
+    "log_passenger_capacity",
+    "coaster",
+    "staria"
+  ],
+  "training_ranges": {
+    "log_outbound_km": [
+      1.0320450443959963,
+      4.504893392953729
+    ],
+    "log_drive_minutes": [
+      1.8802281172156632,
+      5.31411689408194
+    ],
+    "log_weekdays": [
+      0.0,
+      1.9459101490553128
+    ],
+    "peak_fraction": [
+      0.0,
+      1.0
+    ],
+    "home_pickup": [
+      0.0,
+      1.0
+    ],
+    "latitude": [
+      17.4348383,
+      17.7993486
+    ],
+    "longitude": [
+      44.0057089,
+      44.5609792
+    ],
+    "building39": [
+      0.0,
+      1.0
+    ],
+    "log_fuel_per_km": [
+      -1.803751082080433,
+      -0.4127193566596646
+    ],
+    "log_required_per_seat": [
+      2.664336603022514,
+      6.865556295180476
+    ],
+    "log_passenger_capacity": [
+      2.302585092994046,
+      2.9444389791664403
+    ],
+    "coaster": [
+      0.0,
+      1.0
+    ],
+    "staria": [
+      0.0,
+      1.0
+    ]
+  },
+  "label_scope": "generated_interview_anchored_scenarios",
+  "live_publishable": false,
+  "kind": "log_linear",
+  "intercept": 31.630187363109766,
+  "coefficients": [
+    0.08023182965025966,
+    0.047349511199676446,
+    0.34986649637936423,
+    0.009800658832587527,
+    0.018975909956719723,
+    -0.768236907420436,
+    -0.2933355609753613,
+    -0.05228653186460434,
+    0.03343329473952624,
+    2.194595063891524e-24,
+    -0.020559861851999105,
+    -0.03507483381765446,
+    0.024362680114233634
+  ],
+  "relative_interval_radius": 0.17263978932352098,
+  "calibration_finite_sample_valid": true
+}

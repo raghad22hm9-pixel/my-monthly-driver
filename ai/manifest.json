@@ -1,0 +1,14 @@
+{
+  "source": "AI5 unchanged runtime export",
+  "hash_format": "sha256 with CRLF normalized to LF for Git portability",
+  "model_version": "ai5-vehicle-aware-v2-20261022",
+  "mode": "experimental_estimate",
+  "live_publishable": false,
+  "files": {
+    "models/student_price_model.json": "4d82adcb17c40f3a8fdd1f79a98963cec13de753eb7656fe7d04d8ef32cc3927",
+    "data/route_references.json": "81b709ff66b2ee7b41ec0252e99093aad00b271910bcd2673b64958114dd4d11",
+    "sources/policy.json": "e67a1104c1dafe02338d0e5d59ce082b9eb7d23ba2cb62be6ddca5795117ecff",
+    "sources/vehicles.json": "7e88a1992c6011368da84b057d7a8501590ae4894ffaea0706fa1f90fcdec319",
+    "php/predict.php": "81a06e394e05232eeb632ac5917f0b9ead26dd7fc88c38a6f08b0a0bf05cd4bc"
+  }
+}

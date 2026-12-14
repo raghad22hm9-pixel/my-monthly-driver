@@ -1,0 +1,2 @@
+<meta name="app-session-context" content="{{ \App\Support\PageSession::context(request()) }}" data-protected="{{ ($protectSession??false)?'1':'0' }}" data-auth-entry="{{ request()->routeIs('login','register','register.*')?'1':'0' }}" data-status-url="{{ route('session.status') }}" data-change-url="{{ route('session.changed') }}">
+<script src="{{ asset('js/session-guard.js') }}?v={{ filemtime(public_path('js/session-guard.js')) }}" defer></script>

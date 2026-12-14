@@ -1,0 +1,4 @@
+<a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span class="sidebar-icon"><i data-lucide="layout-dashboard"></i></span><span>Dashboard</span></a>
+@foreach([['students','users','Students'],['drivers','car','Drivers'],['verification','shield','Driver Verification'],['subscriptions','file-text','Subscriptions'],['ratings','star','Ratings & Reviews'],['emergency','triangle-alert','Emergency'],['reports','bar-chart-2','Reports']] as $entry)
+<a class="{{ (request()->routeIs('admin.page') && request()->route('page')===$entry[0]) || ($entry[0]==='verification' && request()->routeIs('admin.verification.*')) ? 'active' : '' }}" href="{{ route('admin.page',$entry[0]) }}"><span class="sidebar-icon"><i data-lucide="{{ $entry[1] }}"></i></span><span>{{ $entry[2] }}</span></a>
+@endforeach

@@ -1,0 +1,2 @@
+@php($weeklyDays=$subscription->schedules->where('is_enabled',true)->unique('day_of_week')->count())
+<span>{{ $weeklyDays }} <span data-ar="أيام أسبوعيًا" data-en="days per week">أيام أسبوعيًا</span>@if($weeklyDays) · {{ app(\App\Services\DriverSchedule::class)->subscriptionDays($subscription) }} <span data-ar="يوم خدمة خلال الاشتراك" data-en="service days in the subscription">يوم خدمة خلال الاشتراك</span>@endif</span>

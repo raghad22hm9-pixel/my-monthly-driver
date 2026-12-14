@@ -1,0 +1,31 @@
+@if($activeSubscription?->payment)
+<div class="student-card">@include('driver.partials.payment-amounts',['payment'=>$activeSubscription->payment])</div>
+@endif
+<section>
+    
+    <header class="payment-heading"><h2 data-ar="رفع إيصال الدفع" data-en="Upload Payment Receipt">رفع إيصال الدفع</h2><p data-ar="للتحويل البنكي: ارفع إيصال التحويل لإرساله إلى السائق لتأكيد الدفع." data-en="For bank transfers: upload your transfer receipt. A notification will be sent to the driver for confirmation.">للتحويل البنكي: ارفع إيصال التحويل لإرساله إلى السائق لتأكيد الدفع.</p></header>
+    @if($activeSubscription?->payment && $activeSubscription->payment->method === 'bank_transfer' && $activeSubscription->payment->status !== 'paid')
+    <article class="student-card receipt-card">
+        <header class="receipt-subscription"><img src="{{ $activeSubscription->driver->profile_photo_url }}" alt=""><div><strong data-ar="{{ $activeSubscription->driver->user->name }}" data-en="{{ $activeSubscription->driver->user->name }}">{{ $activeSubscription->driver->user->name }}</strong><span> · {{ $activeSubscription->reference }}</span><small data-date-start="{{ $activeSubscription->start_date->toDateString() }}" data-date-end="{{ $activeSubscription->end_date->toDateString() }}">{{ $activeSubscription->start_date->format('Y-m-d') }} – {{ $activeSubscription->end_date->format('Y-m-d') }}</small></div><aside><strong>{{ number_format($activeSubscription->payment->remaining) }} <small>SAR</small></strong>@include('student.partials.status',['status'=>$activeSubscription->payment->status])</aside></header>
+        @if($activeSubscription->payment->review_status === 'under_review')<p class="alert alert-success" data-ar="الإيصال قيد مراجعة السائق." data-en="Your receipt is under driver review.">الإيصال قيد مراجعة السائق.</p>@endif
+        @if($activeSubscription->payment->review_status === 'rejected')<p class="alert alert-danger" data-ar="رفض السائق الإيصال. يمكنك رفع إيصال جديد." data-en="The receipt was rejected. You can upload another one.">رفض السائق الإيصال. يمكنك رفع إيصال جديد.</p>@endif
+        @if($activeSubscription->payment->review_status !== 'under_review')<form method="POST" action="{{ route('student.payments.receipt',$activeSubscription->payment) }}" enctype="multipart/form-data">@csrf
+            <label class="receipt-label" for="transfer-receipt" data-ar="إيصال التحويل" data-en="Transfer Receipt">إيصال التحويل</label>
+            <label class="upload-field receipt-upload"><input id="transfer-receipt" name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-file-input data-receipt-input required><i data-lucide="upload"></i><strong data-ar="اضغط لرفع الإيصال (صورة أو PDF)" data-en="Click to upload receipt (image or PDF)">اضغط لرفع الإيصال (صورة أو PDF)</strong><small data-file-name></small></label>
+            <button class="btn btn-primary btn-block" type="submit" data-receipt-submit disabled data-ar="إرسال الإيصال للسائق" data-en="Send Receipt to Driver">إرسال الإيصال للسائق</button>
+        </form>@endif
+    </article>
+    @elseif($activeSubscription?->payment && $activeSubscription->payment->method === 'cash')<article class="student-card receipt-card"><strong data-ar="دفع نقدي" data-en="Cash Payment">دفع نقدي</strong><p data-ar="بعد تسليم المبلغ للسائق، أرسل له طلب تأكيد الدفع." data-en="After paying the driver, send a payment confirmation request.">بعد تسليم المبلغ للسائق، أرسل له طلب تأكيد الدفع.</p>@if($activeSubscription->payment->status === 'paid')<span class="status-badge success" data-ar="تم تأكيد الدفع" data-en="Payment confirmed">تم تأكيد الدفع</span>@elseif($activeSubscription->payment->review_status === 'under_review')<span class="status-badge warning" data-ar="ينتظر تأكيد السائق" data-en="Awaiting driver confirmation">ينتظر تأكيد السائق</span>@else<form method="POST" action="{{ route('student.payments.cash',$activeSubscription->payment) }}">@csrf<button class="btn btn-primary btn-block" type="submit" data-ar="أبلغ السائق بالدفع النقدي" data-en="Report Cash Payment">أبلغ السائق بالدفع النقدي</button></form>@endif</article>
+    @elseif($activeSubscription?->payment)<div class="student-card empty-state" data-ar="تم قبول دفعتك." data-en="Your payment was accepted.">تم قبول دفعتك.</div>
+    @else
+    <div class="student-card empty-state" data-ar="لا يوجد اشتراك نشط له سجل دفع." data-en="No active subscription with a payment record.">لا يوجد اشتراك نشط له سجل دفع.</div>
+    @endif
+</section>
+<section><header class="payment-heading"><h2 data-ar="سجل المدفوعات" data-en="Payment History">سجل المدفوعات</h2><p data-ar="سجل جميع المدفوعات الشهرية لاشتراكاتك." data-en="A record of all monthly payments for your subscriptions.">سجل جميع المدفوعات الشهرية لاشتراكاتك.</p></header>
+<div class="student-card payment-history">
+@forelse($payments as $payment)
+<article><header><div><strong>{{ $payment->subscription->reference }} · <span data-ar="{{ $payment->subscription->driver->user->name }}" data-en="{{ $payment->subscription->driver->user->name }}">{{ $payment->subscription->driver->user->name }}</span></strong><small data-date-start="{{ $payment->subscription->start_date->toDateString() }}" data-date-end="{{ $payment->subscription->end_date->toDateString() }}">{{ $payment->subscription->start_date->format('Y-m-d') }} – {{ $payment->subscription->end_date->format('Y-m-d') }}</small></div>@include('student.partials.status',['status'=>$payment->status])</header>
+@include('driver.partials.payment-amounts')
+<dl><div><dt data-ar="المبلغ" data-en="Amount">المبلغ</dt><dd>{{ number_format($payment->amount) }} SAR</dd></div><div><dt data-ar="الطريقة" data-en="Method">الطريقة</dt><dd data-ar="{{ $payment->method==='cash'?'نقدًا':'تحويل بنكي' }}" data-en="{{ $payment->method==='cash'?'Cash':'Bank Transfer' }}">{{ $payment->method==='cash'?'نقدًا':'تحويل بنكي' }}</dd></div><div><dt data-ar="الاشتراك" data-en="Subscription">الاشتراك</dt><dd>@include('student.partials.status',['status'=>$payment->subscription->status])</dd></div><div><dt data-ar="المرجع" data-en="Reference">المرجع</dt><dd>{{ $payment->reference ?: '—' }}</dd></div></dl></article>
+@empty<div class="empty-state" data-ar="لا توجد مدفوعات." data-en="No payments yet.">لا توجد مدفوعات.</div>@endforelse
+</div></section>

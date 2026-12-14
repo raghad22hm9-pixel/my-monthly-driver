@@ -1,0 +1,52 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Excluded from the GitHub upload.
+/tests/
+/phpunit.xml
+
+# Local publication instructions and previous interface implementation.
+/push.md
+/resources/archive/
+
+# Runtime uploads, sessions, compiled views and logs; retain placeholders.
+/storage/**
+!/storage/**/
+!/storage/**/.gitignore
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# Local secrets, database exports, backup archives and generated AI artifacts.
+.env.*
+!.env.example
+*.sql
+*.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+/ai*/**/*.joblib
+/ai*/**/*.html
+/ai*/figures/
+/ai*/data/splits/

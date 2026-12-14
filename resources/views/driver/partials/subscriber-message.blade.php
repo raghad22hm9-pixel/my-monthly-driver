@@ -1,0 +1,1 @@
+<a class="subscriber-message" href="{{ route('driver.page',['page'=>'messages','conversation'=>$subscriber->student->user_id]) }}"><i data-lucide="message-square" aria-hidden="true"></i><span data-ar="مراسلة" data-en="Message">مراسلة</span></a>

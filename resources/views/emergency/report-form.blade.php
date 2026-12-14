@@ -1,0 +1,10 @@
+<section class="driver-card emergency-report-form">
+<h2 data-ar="الإبلاغ عن تعذر النقل" data-en="Report transport unavailability">الإبلاغ عن تعذر النقل</h2>
+<p data-ar="اختر اليوم والمتأثرات. يُرسل البلاغ لجميع السائقين المناسبين؛ يُعتمد أول قبول صالح لتغطية الرحلة كاملة وتُشعر الطالبات بعد التأكيد." data-en="Select the date and affected students. All suitable drivers receive the request; the first valid acceptance confirms the entire trip and students are then notified.">اختر اليوم والمتأثرات. يُرسل البلاغ لجميع السائقين المناسبين؛ يُعتمد أول قبول صالح لتغطية الرحلة كاملة وتُشعر الطالبات بعد التأكيد.</p>
+<form method="POST" action="{{ route('driver.emergency.store') }}">@csrf
+<div class="emergency-form-grid"><label><span data-ar="المشتركات المتأثرات" data-en="Affected students">المشتركات المتأثرات</span><select name="subscription_id" required><option value="all" @selected(!old('subscription_id') || old('subscription_id')==='all') data-ar="جميع مشتركات اليوم" data-en="All students that day">جميع مشتركات اليوم</option>@foreach($active->filter(fn($s)=>$s->end_date->toDateString()>=today()->toDateString())->sortBy('student.user.name') as $sub)<option value="{{ $sub->id }}" @selected((string)old('subscription_id')===(string)$sub->id)>{{ $sub->student->user->name }}</option>@endforeach</select></label>
+<label><span data-ar="تاريخ الرحلة" data-en="Trip date">تاريخ الرحلة</span><input type="date" name="unavailable_date" value="{{ old('unavailable_date', today()->toDateString()) }}" min="{{ today()->toDateString() }}" required></label></div>
+<label><span data-ar="السبب (اختياري)" data-en="Reason (optional)">السبب (اختياري)</span><textarea name="reason" maxlength="1000">{{ old('reason') }}</textarea></label>
+<div class="emergency-form-actions"><button class="btn btn-primary" data-ar="إرسال البلاغ والبحث عن بديل" data-en="Report and search for replacement">إرسال البلاغ والبحث عن بديل</button><button type="button" class="btn btn-outline" data-emergency-close data-ar="إلغاء" data-en="Cancel">إلغاء</button></div>
+</form>
+</section>

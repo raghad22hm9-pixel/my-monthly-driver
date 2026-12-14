@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Driver">
+  <rect width="96" height="96" rx="48" fill="#eaf1f8"/>
+  <circle cx="48" cy="36" r="16" fill="#9db4ca"/>
+  <path d="M18 88c2-19 14-30 30-30s28 11 30 30" fill="#9db4ca"/>
+</svg>
